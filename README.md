@@ -4,7 +4,7 @@
 
 > ⚠️ `logo_320.jpg` и `banner_160.jpg` **не переименовывать** — это файлы open.mp. В них оранжевая версия BW-P, сезонные варианты — `samples/openmp-*-green.jpg` и `-purple.jpg` (`docs/social.md`).
 
-**Живой брендбук:** `index.html`. Открывать через сервер, иначе не работает экспорт PNG:
+**Живой брендбук:** https://bw-p.github.io/assets/ (обновляется сам после пуша в `main`). Локально — `index.html` через сервер, иначе не работает экспорт PNG:
 
 ```powershell
 python -m http.server 8000

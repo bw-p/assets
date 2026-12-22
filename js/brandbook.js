@@ -6,6 +6,9 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
 
+  // на сайте .md открываются голым текстом — ведём на просмотр в GitHub; локально ссылки остаются на файлы
+  if (location.protocol === 'https:') $$('a[href$=".md"]').forEach(a => { a.href = `https://github.com/bw-p/assets/blob/main/${a.getAttribute('href')}`; });
+
   // ---------- тема (localStorage — только удобство) ----------
   try { const t = localStorage.getItem('bw-theme'); if (t) root.dataset.theme = t; } catch { /* приватный режим */ }
   $('#themeBtn').addEventListener('click', () => {
