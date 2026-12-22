@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brentwood Project — дизайн-код</title>
+<meta name="description" content="Дизайн-код Brentwood Project: логотип, цвета, шрифты, компоненты, сайт, лаунчер, Android, игра, соцсети.">
+<link rel="icon" href="logo/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Michroma&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="css/bw.css">
+<link rel="stylesheet" href="css/launcher-mock.css">
+<link rel="stylesheet" href="css/brandbook.css">
+</head>
+<body class="bw">
+
+<!-- Иконки (Lucide-стиль: штрих 2, скругления) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m21 3-11 10"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+</svg>
+
+<header class="site-head" id="head">
+  <div class="in">
+    <a class="logo-link" href="#top"><img src="logo/bw-mark-small-white.png" alt="" id="headMark"><span>Brentwood Project</span></a>
+    <nav class="head-nav bw-tabs" aria-label="Разделы">
+      <a class="bw-tab" href="#principles">Принципы</a>
+      <a class="bw-tab" href="#logo">Логотип</a>
+      <a class="bw-tab" href="#hud">Игра</a>
+      <a class="bw-tab" href="#color">Цвет</a>
+      <a class="bw-tab" href="#type">Шрифт</a>
+      <a class="bw-tab" href="#components">Компоненты</a>
+      <a class="bw-tab" href="#platforms">Платформы</a>
+      <a class="bw-tab" href="#social">Посты</a>
+    </nav>
+    <div class="head-actions">
+      <a class="bw-btn bw-btn--primary hide-sm" href="#social">Начать игру</a>
+      <a class="bw-btn bw-btn--secondary hide-sm" href="AGENTS.md"><svg class="i"><use href="#i-user"/></svg>Для ИИ</a>
+      <div class="accents" id="accents" role="group" aria-label="Гамма"><button data-accent="orange" aria-pressed="true" aria-label="Оранжевая"></button><button data-accent="green" aria-pressed="false" aria-label="Зелёная"></button><button data-accent="purple" aria-pressed="false" aria-label="Пурпурная"></button></div>
+      <button class="bw-btn bw-btn--icon" id="themeBtn" aria-label="Сменить тему"><svg class="i"><use href="#i-sun"/></svg></button>
+      <button class="bw-btn bw-btn--icon" id="menuBtn" aria-label="Меню" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav" aria-label="Разделы">
+  <a href="#principles">Принципы</a><a href="#logo">Логотип</a><a href="#hud">Игра</a><a href="#color">Цвет</a>
+  <a href="#type">Шрифт</a><a href="#components">Компоненты</a><a href="#platforms">Платформы</a><a href="#social">Посты</a><a href="#migration">Переход</a>
+</nav>
+
+<main>
+<!-- ============ HERO — так выглядит главная bw-p.net ============ -->
+<section class="hero" id="top">
+  <div class="hero-slide is-on" style="background-image:url('backgrounds/ls-sunset.jpg')"></div>
+  <div class="hero-slide" style="background-image:url('backgrounds/vinewood.jpg')"></div>
+  <div class="hero-slide" style="background-image:url('backgrounds/glen-park.jpg')"></div>
+  <div class="hero-slide" style="background-image:url('backgrounds/palms-road.jpg')"></div>
+  <div class="hero-main">
+    <h1 class="bw-h1">Brentwood <span style="color:var(--bw-accent)">Project</span></h1>
+    <p class="bw-lead">Дизайн-код проекта. Это эволюция San Fierro RP: та же тёмная база, стекло и Manrope, новый знак и оранжевый закат Лос-Сантоса.</p>
+    <div class="hero-cta">
+      <a class="bw-btn bw-btn--primary bw-btn--lg" href="#principles"><svg class="i"><use href="#i-play"/></svg>Смотреть дизайн-код</a>
+      <a class="bw-btn bw-btn--glass bw-btn--lg" href="#platforms">Лаунчер и сайт</a>
+    </div>
+    <button class="bw-ip bw-ip--photo" style="margin-top:12px" data-copy="play.bw-p.net:7777">play.bw-p.net:7777
+      <svg class="i copy"><use href="#i-copy"/></svg><svg class="i ok"><use href="#i-check"/></svg></button>
+    <div class="hero-dots" id="heroDots"></div>
+  </div>
+  <div class="hero-stats">
+    <div><b>16</b><span>документов правил</span></div>
+    <div><b>40+</b><span>токенов</span></div>
+    <div><b>5</b><span>платформ</span></div>
+    <div><b>1</b><span>оранжевый</span></div>
+  </div>
+</section>
+
+<!-- ============ ПРИНЦИПЫ ============ -->
+<section class="sec" id="principles">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="bw-overline">01 · Принципы</span>
+      <h2 class="bw-h2">Эволюция, а не революция</h2>
+      <p class="bw-muted">Каркас San Fierro RP остаётся. Меняются акцент (штормовой синий → оранжевый), знак (SF → высотки), а лого в HUD игры становится плашкой BW-P. Игрок узнаёт продукт с первого взгляда. <a class="doc-link" href="docs/principles.md">docs/principles.md ›</a></p>
+    </div>
+    <div class="grid g5">
+      <div class="bw-card principle reveal"><b>01</b><h3 class="bw-h3">Игра — главная картинка</h3><p>Интерфейс — тёмное стекло поверх скриншота. Декоративной графики нет.</p></div>
+      <div class="bw-card principle reveal"><b>02</b><h3 class="bw-h3">Оранжевый — специя</h3><p>Не больше 5–10% экрана: слово, иконка, полоса. Не фон и не заливка.</p></div>
+      <div class="bw-card principle reveal"><b>03</b><h3 class="bw-h3">Тихая типографика</h3><p>Manrope 800, плотный трекинг, обычный регистр. Без condensed-капса «под GTA».</p></div>
+      <div class="bw-card principle reveal"><b>04</b><h3 class="bw-h3">Один главный путь</h3><p>Одна белая кнопка на экран. Яркая акцентная — максимум одна. Остальное — стекло.</p></div>
+      <div class="bw-card principle reveal"><b>05</b><h3 class="bw-h3">Тёплый свет, нейтральная тень</h3><p>Скриншоты слегка тёплые, интерфейс — нейтрально-серый <code>#161616</code>.</p></div>
+    </div>
+
+    <h3 class="sub">Как это выглядит рядом <small>одинаковые блоки: слева правильно, справа — частые ошибки</small></h3>
+    <div class="compare">
+      <figure>
+        <div class="mini-ui">
+          <span class="bw-overline">Сервер онлайн</span>
+          <h4>Добро пожаловать в <span style="color:#F8A42A">Лос-Сантос</span></h4>
+          <div class="row"><span class="bw-btn bw-btn--primary bw-btn--sm">Начать игру</span><span class="bw-btn bw-btn--secondary bw-btn--sm">Подробнее</span></div>
+        </div>
+        <figcaption>Нейтральный фон, оранжевое слово, белая главная кнопка</figcaption>
+      </figure>
+      <figure class="bad">
+        <div class="mini-ui" style="background:linear-gradient(135deg,#F8A42A,#E0631A);border:0">
+          <span style="font:700 12px var(--bw-font);letter-spacing:.12em">СЕРВЕР ОНЛАЙН</span>
+          <h4 style="font-family:Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 0 12px #fff8">Добро пожаловать в Лос-Сантос!</h4>
+          <div class="row"><span class="bw-btn bw-btn--sm" style="background:#fff3;color:#fff;border-radius:99px;box-shadow:0 0 16px #ffb">НАЧАТЬ ИГРУ</span></div>
+        </div>
+        <figcaption>Оранжевый фон, градиент, капс-condensed, свечение, пилюля</figcaption>
+      </figure>
+      <figure class="bad">
+        <div class="mini-ui" style="background:#14202A;border-color:#24323e">
+          <span class="bw-overline" style="color:#96BDD5">Сервер онлайн</span>
+          <h4>Добро пожаловать в <span style="color:#96BDD5">Сан-Фиерро</span></h4>
+          <div class="row"><span class="bw-btn bw-btn--sm" style="background:#4B6B82;color:#fff">Начать игру</span></div>
+        </div>
+        <figcaption>Старый штормовой синий SFRP и подкрашенная база</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЛОГОТИП ============ -->
+<section class="sec" id="logo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="bw-overline">02 · Логотип</span>
+      <h2 class="bw-h2">Знак и словесный знак</h2>
+      <p class="bw-muted">Знак — линейная изометрия высоток Брентвуда в одной толщине heavy: линии superbold утолщены на 1% высоты, углы остались острыми. Словесный знак набирается живым текстом, как «San Fierro <b>RolePlay</b>» в лаунчере. Плашка <code>BW-P.NET</code> живёт только в игре — раздел «Игра». <a class="doc-link" href="docs/logo.md">docs/logo.md ›</a></p>
+    </div>
+    <div class="grid g4">
+      <figure class="tile t-dark"><img src="logo/bw-mark-white.png" alt="Знак, белый"><figcaption>Белый — основной</figcaption></figure>
+      <figure class="tile t-panel"><img src="logo/bw-mark-orange.png" alt="Знак, оранжевый"><figcaption>Оранжевый — единственный акцент экрана</figcaption></figure>
+      <figure class="tile t-light"><img src="logo/bw-mark-ink.png" alt="Знак, тёмный"><figcaption>Тёмный — на светлом</figcaption></figure>
+      <figure class="tile t-photo"><img src="logo/bw-mark-white.png" alt="Знак на фото"><figcaption>На фото — только белый + тень</figcaption></figure>
+    </div>
+
+    <h3 class="sub">Словесный знак и локап <small>Brentwood — текст, Project — оранжевый, Manrope 800, −0.035em</small></h3>
+    <div class="grid g2">
+      <figure class="tile tile--wide t-dark"><div class="wordmark-live">Brentwood <span class="p">Project</span></div><figcaption>Живой текст</figcaption></figure>
+      <figure class="tile tile--wide t-light"><img src="logo/bw-lockup-light-bg.png" alt="Локап на светлом"><figcaption>Локап со знаком · bw-lockup-light-bg.png</figcaption></figure>
+    </div>
+
+    <h3 class="sub">Толщина <small>было bold → superbold → стало heavy (+1% высоты, квадратное наращивание)</small></h3>
+    <div class="grid g3">
+      <figure class="tile tile--wide t-dark" style="gap:28px;grid-auto-flow:column"><img src="source/logo_bold_low.png" alt="" style="height:150px"><img src="source/logo_bold_low.png" alt="" style="height:32px"><figcaption>bold — линии слипаются на 32px</figcaption></figure>
+      <figure class="tile tile--wide t-dark" style="gap:28px;grid-auto-flow:column"><img src="source/Web superbold/logo.png" alt="" style="height:150px"><img src="source/Web superbold/logo.png" alt="" style="height:32px"><figcaption>superbold</figcaption></figure>
+      <figure class="tile tile--wide t-dark" style="gap:28px;grid-auto-flow:column;outline:2px solid var(--bw-accent);outline-offset:-2px"><img src="logo/bw-mark-white.png" alt="" style="height:150px"><img src="logo/bw-mark-small-white.png" alt="" style="height:32px"><figcaption>heavy — текущий знак</figcaption></figure>
+    </div>
+
+    <div class="grid g2" style="margin-top:48px;align-items:start">
+      <div>
+        <h3 class="sub" style="margin-top:0">Охранное поле <small>≈ ширина узкой башни со всех сторон</small></h3>
+        <div class="clearspace"><img src="logo/bw-mark-orange.png" alt=""></div>
+      </div>
+      <div>
+        <h3 class="sub" style="margin-top:0">Размеры <small>одна толщина от 16px до баннера</small></h3>
+        <div class="sizes">
+          <figure><img src="logo/bw-mark-white.png" style="height:128px" alt="">128</figure>
+          <figure><img src="logo/bw-mark-small-white.png" style="height:64px" alt="">64</figure>
+          <figure><img src="logo/bw-mark-small-white.png" style="height:32px" alt="">32</figure>
+          <figure><img src="logo/bw-mark-small-white.png" style="height:16px" alt="">16</figure>
+          <figure><img src="logo/favicon-64.png" style="height:32px" alt="">фавикон</figure>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">Нельзя</h3>
+    <div class="grid g5">
+      <figure class="tile t-photo wrong"><img src="logo/bw-mark-orange.png" alt=""><figcaption>Оранжевый на закате</figcaption></figure>
+      <figure class="tile t-dark wrong"><img src="logo/bw-mark-white.png" alt="" style="transform:scaleX(1.45)"><figcaption>Растягивать</figcaption></figure>
+      <figure class="tile t-dark wrong"><img src="logo/bw-mark-orange.png" alt="" style="filter:drop-shadow(0 0 10px #F8A42A) drop-shadow(0 0 22px #F8A42A)"><figcaption>Свечение</figcaption></figure>
+      <figure class="tile t-dark wrong"><img src="logo/bw-mark-white.png" alt="" style="transform:rotate(-14deg)"><figcaption>Поворачивать</figcaption></figure>
+      <figure class="tile t-dark wrong"><img src="logo/bw-mark-white.png" alt="" style="filter:sepia(1) hue-rotate(160deg) saturate(4)"><figcaption>Чужие цвета</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ИГРА ============ -->
+<section class="sec" id="hud">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="bw-overline">03 · Игра</span>
+      <h2 class="bw-h2">Плашка в HUD и текстдравы</h2>
+      <p class="bw-muted" style="margin:0"><b style="color:var(--bw-text)">Плашка существует только здесь — как текстдрав в игре.</b> На сайте, в лаунчере, постах и мерче её нет.</p>
+      <p class="bw-muted">Плашка стоит в правом верхнем углу экрана по координатам из <code>logo.pwn</code>, в системе 640×448. Окна, уведомления и диалоги используют ту же палитру: стекло <code>0x161616E6</code>, полоса сверху <code>0xF8A42AFF</code>. <a class="doc-link" href="docs/textdraw.md">docs/textdraw.md ›</a></p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="hud" id="hudBox">
+          <div class="td td-chat" id="hudChat">
+            <div style="color:#E8E8E8"><span style="color:#F8A42A">[BW-P]</span> Добро пожаловать на сервер, <span style="color:#F8A42A">Timmy_Lich</span>!</div>
+            <div style="color:#C2BCB2">Используй /help, чтобы узнать основные команды.</div>
+          </div>
+          <div class="td td-stripe" style="left:90.99%;top:2.687%;width:6.25%;height:.379%"></div>
+          <div class="td td-plate" id="hudPlate" style="left:90.97%;top:3.071%;width:6.27%;height:2.143%;font-size:.6cqw">BW-P.NET</div>
+          <div class="td td-notify" id="hudNotify">Зарплата начислена<small>+ $1 250 на банковский счёт</small></div>
+          <div class="td td-dialog" id="hudDialog" hidden>
+            <div class="t">Brentwood Project · Меню</div>
+            <div>1. Личные настройки</div><div>2. Помощь по серверу</div><div style="color:#F8A42A">3. Донат-магазин</div><div>4. Связь с администрацией</div>
+            <div class="btns"><span>Выбрать</span><span>Отмена</span></div>
+          </div>
+        </div>
+        <div class="hud-ctl">
+          <button class="bw-btn bw-btn--secondary bw-btn--sm" id="hudZoom">Увеличить плашку</button>
+          <button class="bw-btn bw-btn--secondary bw-btn--sm" id="hudDlg">Показать диалог</button>
+        </div>
+      </div>
+      <div class="demo">
+        <span class="demo-label">Код для logo.pwn (BW-P.NET, 8 символов → глиф сужен 0.2337 × 7/8)</span>
+        <div class="code-box">
+<pre class="code" id="pawnCode"><span class="c">// LogoTD[0] — полоса</span>
+TextDrawBoxColor(LogoTD[0], <span class="k">0xF8A42AFF</span>);
+TextDrawBackgroundColor(LogoTD[0], 0x7A4E12FF);
+
+<span class="c">// LogoTD[1] — плашка, исходная высота</span>
+TextDrawLetterSize(LogoTD[1], 0.3993, <span class="k">0.9840</span>);
+
+<span class="c">// LogoTD[2] — текст</span>
+LogoTD[2] = TextDrawCreate(602.1283, 14.1295, <span class="k">"BW-P.NET"</span>);
+TextDrawLetterSize(LogoTD[2], <span class="k">0.2045</span>, 0.8999);</pre>
+          <button class="bw-btn bw-btn--secondary bw-btn--sm" data-copy-el="pawnCode"><svg class="i"><use href="#i-copy"/></svg>Копировать</button>
+        </div>
+        <span class="demo-label" style="margin-top:8px">Палитра текстдравов (RGBA)</span>
+        <div class="table-wrap">
+          <table class="mig">
+            <tr><td><i class="sw-i" style="background:#161616"></i>Окно</td><td><code>0x161616E6</code></td></tr>
+            <tr><td><i class="sw-i" style="background:#1E1E1E"></i>Панель</td><td><code>0x1E1E1EFF</code></td></tr>
+            <tr><td><i class="sw-i" style="background:#2C2C2C"></i>Рамка</td><td><code>0x2C2C2CFF</code></td></tr>
+            <tr><td><i class="sw-i" style="background:#F8A42A"></i>Акцент / полоса</td><td><code>0xF8A42AFF</code></td></tr>
+            <tr><td><i class="sw-i" style="background:#F8A42A"></i>Кнопка (текст 0x161616FF)</td><td><code>0xF8A42AFF</code></td></tr>
+            <tr><td><i class="sw-i" style="background:#D32F36"></i>Опасное</td><td><code>0xD32F36FF</code></td></tr>
+          </table>
+        </div>
+        <p class="bw-muted" style="font-size:14px;margin:0">Шрифты: font 1 — текст, font 2 — капс-ярлыки и плашка. Pricedown (3) и готику (0) не используем.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Чат и диалоги <small>colors.pwn: O = F8A42A, остальная палитра без изменений</small></h3>
+    <div class="chat">
+      <div style="color:#E8E8E8"><span style="color:#F8A42A">[Подсказка]</span> Чтобы открыть телефон, нажми <span style="color:#F8A42A">P</span> или введи <span style="color:#F8A42A">/phone</span>.</div>
+      <div style="color:#96C23A">[Банк] Перевод выполнен: + $500.</div>
+      <div style="color:#F0604A">[Ошибка] Недостаточно средств на счёте.</div>
+      <div style="color:#E5B93A">[Внимание] Рестарт сервера через 5 минут.</div>
+      <div style="color:#C2A2DA">* Timmy Lich достал телефон из кармана.</div>
+      <div style="color:#C2BCB2">[Новичок] Ivan_Petrov: подскажите, где автошкола?</div>
+      <div style="color:#52B0F7">[Справка] Правила — bw-p.net/rules</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЦВЕТ ============ -->
+<section class="sec" id="color">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="bw-overline">04 · Цвет</span>
+      <h2 class="bw-h2">Нейтральная база и три гаммы</h2>
+      <p class="bw-muted">Серые — из лаунчера SFRP без изменений. Акцент берётся из одной из трёх гамм: закат, зелень, ночь. На одной поверхности — только одна. Заливка яркая, текст на ней всегда тёмный. Вся страница переключается кружками в шапке. <a class="doc-link" href="docs/color.md">docs/color.md ›</a></p>
+    </div>
+    <h3 class="sub" style="margin-top:0">Гаммы <small>нажми на образец, чтобы скопировать HEX</small></h3>
+    <div class="grid g3">
+      <div class="gamma" data-accent="orange">
+        <div class="bw-hero-card"><div class="bw-hero-card__img" style="background-image:url('backgrounds/ls-sunset.jpg')"></div><span class="bw-badge bw-badge--photo">Закат</span><h3>Оранжевая — основная</h3></div>
+        <div class="body">
+          <div class="chips"><button class="sw-mini" data-hex="#F8A42A" style="background:#F8A42A;color:#161616" title="base #F8A42A">base</button><button class="sw-mini" data-hex="#FFB94F" style="background:#FFB94F;color:#161616" title="hover #FFB94F">hover</button><button class="sw-mini" data-hex="#E08F17" style="background:#E08F17;color:#161616" title="press #E08F17">press</button><button class="sw-mini" data-hex="#FFC873" style="background:#FFC873;color:#161616" title="soft #FFC873">soft</button><button class="sw-mini" data-hex="#8A5214" style="background:#8A5214;color:#FFFFFF" title="ink #8A5214">ink</button></div>
+          <div class="row"><button class="bw-btn bw-btn--accent bw-btn--sm">Личный кабинет</button><button class="bw-btn bw-btn--primary bw-btn--sm">Начать игру</button></div>
+          <div class="row"><span class="bw-badge">Рубрика</span><button class="bw-toggle" role="switch" aria-checked="true" aria-label="Пример"></button><span class="bw-accent" style="font-weight:700">Ссылка</span></div>
+          <p class="bw-muted" style="font-size:13px;margin:0">Бренд по умолчанию: сайт, лаунчер, новости, open.mp.</p>
+        </div>
+      </div>
+      <div class="gamma" data-accent="green">
+        <div class="bw-hero-card"><div class="bw-hero-card__img" style="background-image:url('backgrounds/palms-road.jpg')"></div><span class="bw-badge bw-badge--photo">Зелень</span><h3>Зелёная — день и районы</h3></div>
+        <div class="body">
+          <div class="chips"><button class="sw-mini" data-hex="#7CCB4E" style="background:#7CCB4E;color:#161616" title="base #7CCB4E">base</button><button class="sw-mini" data-hex="#95DD68" style="background:#95DD68;color:#161616" title="hover #95DD68">hover</button><button class="sw-mini" data-hex="#66B339" style="background:#66B339;color:#161616" title="press #66B339">press</button><button class="sw-mini" data-hex="#A9E384" style="background:#A9E384;color:#161616" title="soft #A9E384">soft</button><button class="sw-mini" data-hex="#3A6B1E" style="background:#3A6B1E;color:#FFFFFF" title="ink #3A6B1E">ink</button></div>
+          <div class="row"><button class="bw-btn bw-btn--accent bw-btn--sm">Личный кабинет</button><button class="bw-btn bw-btn--primary bw-btn--sm">Начать игру</button></div>
+          <div class="row"><span class="bw-badge">Рубрика</span><button class="bw-toggle" role="switch" aria-checked="true" aria-label="Пример"></button><span class="bw-accent" style="font-weight:700">Ссылка</span></div>
+          <p class="bw-muted" style="font-size:13px;margin:0">Фракции и набор, природа, районы, экономика.</p>
+        </div>
+      </div>
+      <div class="gamma" data-accent="purple">
+        <div class="bw-hero-card"><div class="bw-hero-card__img" style="background-image:url('backgrounds/ls-night.jpg')"></div><span class="bw-badge bw-badge--photo">Ночь</span><h3>Пурпурная — ночь GTA SA</h3></div>
+        <div class="body">
+          <div class="chips"><button class="sw-mini" data-hex="#B388F5" style="background:#B388F5;color:#161616" title="base #B388F5">base</button><button class="sw-mini" data-hex="#C6A3FF" style="background:#C6A3FF;color:#161616" title="hover #C6A3FF">hover</button><button class="sw-mini" data-hex="#9C6DE6" style="background:#9C6DE6;color:#161616" title="press #9C6DE6">press</button><button class="sw-mini" data-hex="#D0B5FF" style="background:#D0B5FF;color:#161616" title="soft #D0B5FF">soft</button><button class="sw-mini" data-hex="#6B3FB8" style="background:#6B3FB8;color:#FFFFFF" title="ink #6B3FB8">ink</button></div>
+          <div class="row"><button class="bw-btn bw-btn--accent bw-btn--sm">Личный кабинет</button><button class="bw-btn bw-btn--primary bw-btn--sm">Начать игру</button></div>
+          <div class="row"><span class="bw-badge">Рубрика</span><button class="bw-toggle" role="switch" aria-checked="true" aria-label="Пример"></button><span class="bw-accent" style="font-weight:700">Ссылка</span></div>
+          <p class="bw-muted" style="font-size:13px;margin:0">Вечерние ивенты, ночные рейды, хэллоуин и зима.</p>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub">Нейтрали</h3>
+    <div class="grid g5" data-swatches="neutral"></div>
+    <h3 class="sub">Статусы</h3>
+    <div class="grid g5" data-swatches="status"></div>
+    <h3 class="sub">Пропорции на экране <small>≈70 / 25 / ≤5</small></h3>
+    <div class="ratio">
+      <div style="flex:70;background:#161616;color:#A3A3A3">нейтрали 70%</div>
+      <div style="flex:25;background:url('backgrounds/ls-sunset.jpg') center/cover;color:#fff;filter:var(--bw-img-filter)">фото 25%</div>
+      <div style="flex:5;background:var(--bw-accent)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ТИПОГРАФИКА ============ -->
+<section class="sec" id="type">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="bw-overline">05 · Шрифт</span>
+      <h2 class="bw-h2">Manrope — везде</h2>
+      <p class="bw-muted">Сайт уже на Manrope. Лаунчер переводим с Instrument Sans: в нём нет кириллицы, русский текст сейчас рисуется фолбэком. <a class="doc-link" href="docs/typography.md">docs/typography.md ›</a></p>
+    </div>
+    <div class="grid g2" style="align-items:end;margin-bottom:32px">
+      <div><div class="specimen">Аа Бб</div><div class="glyphs">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ<br>abcdefghijklmnopqrstuvwxyz 0123456789 «»—₽$</div></div>
+      <label class="bw-field" style="align-self:end"><svg class="i"><use href="#i-chat"/></svg><input id="typeInput" placeholder="Проверь свой текст во всей шкале…"></label>
+    </div>
+    <div class="bw-card" id="typeScale" style="padding:8px 20px"></div>
+  </div>
+</section>
+
+<!-- ============ КОМПОНЕНТЫ ============ -->
+<section class="sec" id="components">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="bw-overline">06 · Компоненты</span>
+      <h2 class="bw-h2">Библиотека css/bw.css</h2>
+      <p class="bw-muted">Всё ниже — живые классы <code>.bw-*</code> из <code>css/bw.css</code>. Наведи, нажми, перейди Tab-ом — состояния настоящие. <a class="doc-link" href="docs/components.md">docs/components.md ›</a></p>
+    </div>
+
+    <div class="grid g2">
+      <div class="demo bw-card">
+        <span class="demo-label">Кнопки на нейтральном</span>
+        <div class="row">
+          <button class="bw-btn bw-btn--primary"><svg class="i"><use href="#i-play"/></svg>Начать игру</button>
+          <button class="bw-btn bw-btn--accent"><svg class="i"><use href="#i-user"/></svg>Личный кабинет</button>
+          <button class="bw-btn bw-btn--secondary">Подробнее</button>
+          <button class="bw-btn bw-btn--ghost">Не запускается игра?</button>
+        </div>
+        <div class="row">
+          <button class="bw-btn bw-btn--danger"><svg class="i"><use href="#i-stop"/></svg>Остановить</button>
+          <button class="bw-btn bw-btn--secondary is-loading" id="loadBtn"><svg class="i"><use href="#i-download"/></svg>Обновление…</button>
+          <button class="bw-btn bw-btn--secondary" disabled>Недоступно</button>
+          <button class="bw-btn bw-btn--icon" aria-label="Настройки"><svg class="i"><use href="#i-sliders"/></svg></button>
+        </div>
+      </div>
+      <div class="demo photo-strip">
+        <span class="demo-label" style="color:#fff">Кнопки на фото</span>
+        <div class="row">
+          <button class="bw-btn bw-btn--primary bw-btn--lg"><svg class="i"><use href="#i-play"/></svg>Начать игру</button>
+          <button class="bw-btn bw-btn--glass bw-btn--lg">Игровой лор</button>
+        </div>
+        <div class="row">
+          <span class="bw-badge bw-badge--photo">Ивент</span>
+          <button class="bw-ip bw-ip--photo" data-copy="play.bw-p.net:7777">play.bw-p.net:7777<svg class="i copy"><use href="#i-copy"/></svg><svg class="i ok"><use href="#i-check"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:16px">
+      <div class="demo bw-card">
+        <span class="demo-label">Поля</span>
+        <label class="bw-field"><svg class="i"><use href="#i-user"/></svg><input placeholder="Никнейм" value="Timmy_Lich"></label>
+        <label class="bw-field"><svg class="i"><use href="#i-server"/></svg>
+          <select><option>play.bw-p.net:7777</option><option>test.bw-p.net:7777</option></select><svg class="i"><use href="#i-down"/></svg></label>
+        <div><label class="bw-field is-error"><input placeholder="Промокод" value="SUMMER2O26"></label><div class="bw-field-error">Промокод не найден</div></div>
+      </div>
+      <div class="demo bw-card">
+        <span class="demo-label">Бейджи, статусы, переключатели</span>
+        <div class="row"><span class="bw-badge">Обновление</span><span class="bw-badge">Лор</span><span class="bw-count">3</span></div>
+        <div class="row"><span class="bw-status">Сервер онлайн · 248</span><span class="bw-status" style="--c:var(--bw-danger)">Офлайн</span></div>
+        <div class="row"><button class="bw-toggle" role="switch" aria-checked="true" aria-label="Уведомления"></button><span>Уведомления</span></div>
+        <div class="row"><input type="checkbox" class="bw-check" checked id="ch1"><label for="ch1">Запомнить меня</label></div>
+        <div class="bw-tabs"><button class="bw-tab" aria-selected="true">Главная</button><button class="bw-tab" aria-selected="false">Новости</button><button class="bw-tab" aria-selected="false">Форум</button></div>
+      </div>
+      <div class="demo bw-card">
+        <span class="demo-label">Обратная связь</span>
+        <div class="row">
+          <button class="bw-btn bw-btn--secondary bw-btn--sm" data-toast="IP скопирован" data-c="var(--bw-live)">Toast: успех</button>
+          <button class="bw-btn bw-btn--secondary bw-btn--sm" data-toast="Не удалось подключиться" data-c="var(--bw-danger)">Toast: ошибка</button>
+          <button class="bw-btn bw-btn--secondary bw-btn--sm" id="modalBtn">Модалка</button>
+        </div>
+        <div class="bw-skeleton" style="height:96px"></div>
+        <div class="bw-skeleton" style="height:12px;width:70%"></div>
+        <div class="bw-skeleton" style="height:12px;width:45%"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Карточки <small>новость · новость-герой · CTA сервиса · событие</small></h3>
+    <div class="news-row">
+      <a class="bw-news" href="#components"><div class="bw-news__img" style="background-image:url('backgrounds/east-ls.jpg');background-position:0 50%"></div>
+        <div class="bw-news__body"><span class="bw-badge">Обновление</span><div class="bw-news__title">Трупы и /death: новая система смерти персонажа</div>
+          <div class="bw-news__text">После /death тело может лежать на месте до прибытия медиков. Осмотреть его можно командой /examine.</div><div class="bw-news__date">20 декабря, 21:23</div></div></a>
+      <a class="bw-hero-card" href="#components"><div class="bw-hero-card__img" style="background-image:url('backgrounds/glen-park.jpg')"></div><span class="bw-badge bw-badge--photo">Лор</span><h3>Глен-Парк: история района</h3></a>
+      <a class="bw-cta" href="https://t.me/brentwood_official" target="_blank" rel="noopener" style="--c:#2A7BAE"><div class="bw-cta__icon"><svg class="i"><use href="#i-send"/></svg></div><div class="bw-cta__title">Перейти в Telegram</div><div class="bw-cta__sub">@brentwood_official</div></a>
+      <div class="bw-card" style="align-self:start"><small style="display:block;font:600 14px var(--bw-font);color:var(--bw-brand-ink)">События</small><b style="font:700 16px var(--bw-font)">Ночь в Вайнвуде — суббота, 20:00</b><p class="bw-muted" style="font-size:13px;margin:8px 0 0">Сбор у знака Vinewood, призовой фонд $50 000.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПЛАТФОРМЫ ============ -->
+<section class="sec" id="platforms">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="bw-overline">07 · Платформы</span>
+      <h2 class="bw-h2">Лаунчер, сайт, Android</h2>
+      <p class="bw-muted">Раскладки остаются от SFRP. Ниже — окно pc-launcher 1300×850 в масштабе: то же устройство экрана, новые цвета, знак и <code>bw-p.net ↗</code> вместо <code>sf-rp.com ↗</code>. <a class="doc-link" href="docs/platforms.md">docs/platforms.md ›</a></p>
+    </div>
+
+    <div class="launcher-frame" id="launcherFrame">
+      <div class="launcher bw" id="launcher">
+        <div class="bd" style="background-image:url('backgrounds/ls-sunset.jpg')"></div><div class="bd-dim"></div>
+        <div class="l-top">
+          <span class="logo-link"><img src="logo/bw-mark-small-white.png" alt="">Brentwood Project</span>
+          <span class="bw-tab is-active">Главная</span><span class="bw-tab">Новости</span><span class="bw-tab">Форум</span>
+          <span class="bw-btn bw-btn--accent"><svg class="i"><use href="#i-user"/></svg>Личный кабинет</span>
+          <span class="bw-btn bw-btn--icon" style="margin-left:8px"><svg class="i"><use href="#i-sliders"/></svg></span>
+          <span class="l-win"><svg class="i"><use href="#i-min"/></svg><svg class="i"><use href="#i-max"/></svg><svg class="i"><use href="#i-close"/></svg></span>
+        </div>
+        <div class="l-main">
+          <div>
+            <h2 class="l-title">Brentwood<span>Project</span></h2>
+            <div class="l-desc bw-glass">Погрузись в атмосферу заката Лос-Сантоса! Полностью ролевой сервер с максимальной свободой действий.</div>
+            <div class="l-grid">
+              <label class="bw-field"><svg class="i"><use href="#i-user"/></svg><input value="timmylich" aria-label="Аккаунт" readonly><svg class="i"><use href="#i-down"/></svg></label>
+              <button class="bw-btn bw-btn--accent" id="playBtn"><svg class="i"><use href="#i-play"/></svg>Играть</button>
+              <label class="bw-field" style="height:40px"><svg class="i"><use href="#i-server"/></svg><input value="play.bw-p.net:7777" aria-label="Сервер" readonly style="font-size:14px;color:#A3A3A3"><svg class="i"><use href="#i-down"/></svg></label>
+              <span class="bw-btn bw-btn--ghost">Не запускается игра?</span>
+            </div>
+            <div class="l-events bw-card"><small>События</small><b>Ночь в Вайнвуде — суббота, 20:00</b></div>
+          </div>
+          <div>
+            <div class="l-news-head" style="padding-left:0"><h2>Новости</h2><a>Все новости ›</a></div>
+            <div class="l-cards">
+              <span class="l-arrow" style="left:4px"><svg class="i"><use href="#i-left"/></svg></span>
+              <div class="bw-news" style="opacity:.55"><div class="bw-news__img" style="background-image:url('backgrounds/vinewood.jpg')"></div><div class="bw-news__body"><div class="bw-news__title">Вайнвуд: новые студии</div><div class="bw-news__text">Обновлён интерьер киностудии…</div></div></div>
+              <div class="bw-cta" style="--c:#2A7BAE"><div class="bw-cta__icon"><svg class="i"><use href="#i-send"/></svg></div><div class="bw-cta__title">Перейти в Telegram</div><div class="bw-cta__sub">@brentwood_official</div></div>
+              <div class="bw-news"><div class="bw-news__img" style="background-image:url('backgrounds/east-ls.jpg');background-position:0 50%"></div><div class="bw-news__body"><span class="bw-badge">Обновление</span><div class="bw-news__title">Трупы и /death</div><div class="bw-news__text">— После /death тело может лежать на месте до прибытия медиков.</div><div class="bw-news__date">20 декабря, 21:23</div></div></div>
+              <span class="l-arrow" style="right:24px"><svg class="i"><use href="#i-right"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="l-bottom">
+          <span class="sp" id="gameState">GTA SA не запущена</span>
+          <a class="hl"><svg class="i"><use href="#i-folder"/></svg>Папка игры</a>
+          <a><svg class="i"><use href="#i-send"/></svg>Telegram</a>
+          <a>VK</a>
+          <a><svg class="i"><use href="#i-chat"/></svg>Discord</a>
+          <a>bw-p.net ↗</a>
+        </div>
+      </div>
+    </div>
+    <p class="bw-muted" style="font-size:13px;margin-top:10px">Нажми «Играть» — кнопка станет красной «Остановить», как в текущем лаунчере.</p>
+
+    <div class="grid g2" style="margin-top:48px;align-items:start">
+      <div>
+        <h3 class="sub" style="margin-top:0">Сайт <small>каркас sf-rp.com: шапка 68px, hero, статистика</small></h3>
+        <p class="bw-muted">Верх этой страницы — и есть главная будущего bw-p.net: прозрачная шапка поверх hero становится стеклом при скролле, слайды меняются кроссфейдом раз в 7 секунд, белая главная кнопка + стеклянная вторая, блок IP, четыре цифры. Карточки — из раздела «Компоненты».</p>
+        <div class="row"><a class="bw-btn bw-btn--secondary" href="#top">Наверх, к hero</a><a class="doc-link" href="tokens/platforms.md">Готовые значения для site.php и app.css ›</a></div>
+      </div>
+      <div>
+        <h3 class="sub" style="margin-top:0">Android · x64mc <small>загрузка и адаптивная иконка</small></h3>
+        <div class="adaptive">
+          <div class="phone"><div class="scr">
+            <img src="logo/bw-mark-white.png" alt="" style="height:30%;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))">
+            <span style="position:absolute;bottom:92px;font:800 17px var(--bw-font);letter-spacing:-.035em">Brentwood <span style="color:var(--bw-accent)">Project</span></span>
+            <div class="bar"></div></div></div>
+          <figure><div class="ic" style="border-radius:50%"></div>Круг</figure>
+          <figure><div class="ic" style="border-radius:24px"></div>Скруглённый</figure>
+          <figure><div class="ic" style="border-radius:34% 34% 34% 34% / 40%"></div>Сквиркл</figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ СОЦСЕТИ ============ -->
+<section class="sec" id="social">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="bw-overline">08 · Посты</span>
+      <h2 class="bw-h2">Скриншот с подписью, а не логотип на фоне</h2>
+      <p class="bw-muted">Семь шаблонов на одной сетке: знак слева сверху, домен справа снизу, рубрика, заголовок с одним оранжевым словом, мета-чипы или список. Конструктор собирает PNG по тем же правилам, что <code>tools/build.py</code>. <a class="doc-link" href="docs/posts.md">docs/posts.md ›</a></p>
+    </div>
+
+    <div class="compare" style="margin-bottom:40px">
+      <figure class="bad"><img src="source/New Avatars/superbold.jpg" alt="" style="border-radius:12px;aspect-ratio:16/9;object-fit:cover;width:100%"><figcaption>Было: знак на 60%, без текста, все посты одинаковые</figcaption></figure>
+      <figure><img src="samples/post-news.jpg" alt="" style="border-radius:12px;width:100%"><figcaption>Стало: игра в кадре, рубрика и заголовок читаются в ленте</figcaption></figure>
+    </div>
+
+    <div class="builder">
+      <div class="controls bw-card">
+        <label>Шаблон
+          <span class="bw-field" style="height:42px"><select id="tplIn">
+            <option value="news">Новость</option><option value="update">Обновление</option><option value="event">Ивент</option>
+            <option value="recruit">Набор</option><option value="contest">Конкурс</option><option value="tech">Техработы</option><option value="art">Арт (без текста)</option>
+          </select><svg class="i"><use href="#i-down"/></svg></span></label>
+        <label>Плашка рубрики
+          <span class="bw-field" style="height:42px"><select id="badgeIn">
+            <option value="mark">D · Знак в плашке (по умолчанию)</option><option value="glass">A · Стекло + точка</option><option value="orange">B · Оранжевая</option>
+            <option value="stripe">C · Тёмная с полосой</option><option value="block">E · Оранжевый блок со знаком</option><option value="overline">F · Надзаголовок</option><option value="tile">G · Знак на подложке + стекло</option>
+          </select><svg class="i"><use href="#i-down"/></svg></span></label>
+        <div class="seg" id="fmt" role="group" aria-label="Формат">
+          <button data-w="1280" data-h="720" aria-pressed="true">16:9</button>
+          <button data-w="1080" data-h="1350" aria-pressed="false">4:5</button>
+          <button data-w="1080" data-h="1080" aria-pressed="false">1:1</button>
+        </div>
+        <label>Фон<div class="thumbs" id="bgs"></div></label>
+        <label>Свой скриншот<input type="file" id="upload" accept="image/*" style="font:500 13px var(--bw-font);color:var(--bw-muted)"></label>
+        <label>Гамма
+          <span class="bw-field" style="height:42px"><select id="accIn"><option value="">По фону</option><option value="orange">Оранжевая — закат</option><option value="green">Зелёная — день</option><option value="purple">Пурпурная — ночь</option></select><svg class="i"><use href="#i-down"/></svg></span></label>
+        <label>Свет
+          <div class="seg" id="tnPreset"><button type="button" data-v="light" aria-pressed="true">Светлый</button><button type="button" data-v="mid" aria-pressed="false">Средний</button><button type="button" data-v="dark" aria-pressed="false">Тёмный</button></div></label>
+        <p id="tnRead" class="tn-read" role="status"></p>
+        <details class="tn">
+          <summary>Тонкая настройка</summary>
+          <div class="controls">
+            <span class="demo-label">Гамма и фото</span>
+            <label><span class="rng">Яркость фото<output id="tnBrV"></output></span><input type="range" id="tnBr" min="60" max="200" data-unit="%"></label>
+            <label><span class="rng">Контраст<output id="tnConV"></output></span><input type="range" id="tnCon" min="70" max="140" data-unit="%"></label>
+            <label><span class="rng">Насыщенность<output id="tnSatV"></output></span><input type="range" id="tnSat" min="0" max="180" data-unit="%"></label>
+            <label><span class="rng">Теплота<output id="tnSepV"></output></span><input type="range" id="tnSep" min="0" max="60" data-unit="%"></label>
+            <label><span class="rng">Перекраска в гамму<output id="tnTintV"></output></span><input type="range" id="tnTint" min="0" max="100" data-unit="%"></label>
+            <label>Тон акцента
+              <div class="seg" id="tnTone"><button type="button" data-v="base" aria-pressed="true">Обычный</button><button type="button" data-v="hover" aria-pressed="false">Светлее</button><button type="button" data-v="soft" aria-pressed="false">Мягкий</button></div></label>
+            <span class="demo-label">Затемнение</span>
+            <label><span class="rng">Снизу<output id="tnBotV"></output></span><input type="range" id="tnBot" min="0" max="95" data-unit="%"></label>
+            <label><span class="rng">Слева<output id="tnLeftV"></output></span><input type="range" id="tnLeft" min="0" max="80" data-unit="%"></label>
+            <label><span class="rng">Сверху<output id="tnTopV"></output></span><input type="range" id="tnTop" min="0" max="60" data-unit="%"></label>
+            <label><span class="rng">Тень текста<output id="tnShV"></output></span><input type="range" id="tnSh" min="0" max="100" data-unit="%"></label>
+            <span class="demo-label">Кадр и текст</span>
+            <label><span class="rng">Приближение<output id="tnZoomV"></output></span><input type="range" id="tnZoom" min="100" max="300" data-unit="%"></label>
+            <label><span class="rng">Размытие<output id="tnBlurV"></output></span><input type="range" id="tnBlur" min="0" max="24" data-unit="px"></label>
+            <label><span class="rng">Размер заголовка<output id="tnSizeV"></output></span><input type="range" id="tnSize" min="75" max="130" data-unit="%"></label>
+            <button type="button" class="bw-btn bw-btn--secondary bw-btn--sm" id="tnReset">Сбросить настройки</button>
+          </div>
+        </details>
+        <div id="textFields" class="controls">
+        <label>Рубрика<span class="bw-field" style="height:42px"><input id="tagIn"></span></label>
+          <label>Заголовок (Enter — вторая строка)<textarea id="titleIn"></textarea></label>
+          <label>Слово акцентом<span class="bw-field" style="height:42px"><input id="accentIn"></span></label>
+          <label>Подзаголовок<span class="bw-field" style="height:42px"><input id="subIn"></span></label>
+          <label>Мета-чипы (через «;»)<span class="bw-field" style="height:42px"><input id="metaIn"></span></label>
+          <label id="itemsLabel">Список «Что нового» (по строке, до 4)<textarea id="itemsIn"></textarea></label>
+        </div>
+        <button class="bw-btn bw-btn--primary" id="dl"><svg class="i"><use href="#i-download"/></svg>Скачать PNG</button>
+        <p class="bw-muted" id="dlNote" style="font-size:12px;margin:0"></p>
+      </div>
+      <div class="canvas-wrap" id="postWrap">
+        <canvas id="post" width="1280" height="720"></canvas>
+        <div class="row" style="margin-top:12px"><button class="bw-btn bw-btn--secondary bw-btn--sm" id="gridBtn" aria-pressed="false">Показать сетку</button><span class="bw-muted" style="font-size:13px">Картинку можно двигать мышью</span></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Плашка рубрики: 7 вариантов <small>samples/badge-variants.jpg · справа — как пост выглядит в ленте на 300px</small></h3>
+    <img src="samples/badge-variants.jpg" alt="Варианты плашки рубрики" style="border-radius:12px;border:1px solid var(--bw-line)">
+
+    <h3 class="sub">Эталоны <small>samples/post-*.jpg · собраны tools/build.py</small></h3>
+    <div class="grid g3">
+      <figure style="margin:0"><img src="samples/post-news.jpg" alt="" style="border-radius:10px"><figcaption class="demo-label" style="margin-top:6px">Новость</figcaption></figure>
+      <figure style="margin:0"><img src="samples/post-update.jpg" alt="" style="border-radius:10px"><figcaption class="demo-label" style="margin-top:6px">Обновление — список справа</figcaption></figure>
+      <figure style="margin:0"><img src="samples/post-event.jpg" alt="" style="border-radius:10px"><figcaption class="demo-label" style="margin-top:6px">Ивент — мета-чипы</figcaption></figure>
+      <figure style="margin:0"><img src="samples/post-tech.jpg" alt="" style="border-radius:10px"><figcaption class="demo-label" style="margin-top:6px">Техработы — размытый фон, точка warning</figcaption></figure>
+      <figure style="margin:0"><img src="samples/post-art.jpg" alt="" style="border-radius:10px"><figcaption class="demo-label" style="margin-top:6px">Арт — только знак и домен</figcaption></figure>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+        <figure style="margin:0"><img src="samples/post-recruit.jpg" alt="" style="border-radius:10px"><figcaption class="demo-label" style="margin-top:6px">Набор 4:5</figcaption></figure>
+        <figure style="margin:0"><img src="samples/post-contest.jpg" alt="" style="border-radius:10px"><figcaption class="demo-label" style="margin-top:6px">Конкурс 1:1</figcaption></figure>
+      </div>
+    </div>
+
+    <h3 class="sub">Промо-постеры <small>анонс продукта 1280×720 · шаблон posters/launcher-pc.html · экспорт tools/poster.ps1</small></h3>
+    <p class="bw-muted">Слева — локап, надзаголовок, заголовок с оранжевым словом, лид, одна большая и три малые карточки, белая кнопка. Справа — живые окна продукта в перспективе 14°. Внизу — подпись и ссылки. <a class="doc-link" href="docs/posters.md">docs/posters.md ›</a></p>
+    <a href="posters/launcher-pc.html"><img src="samples/poster-launcher-pc.png" alt="Постер «Новый лаунчер для ПК»" style="border-radius:12px;border:1px solid var(--bw-line)"></a>
+
+    <h3 class="sub" id="iconGen">Генератор иконок <small>каналы, аватарки, приложение · картинку можно двигать мышью</small></h3>
+    <div class="builder">
+      <div class="controls bw-card">
+        <div class="seg" id="icStyle" role="group" aria-label="Стиль фона">
+          <button data-v="photo" aria-pressed="true">Картинка</button>
+          <button data-v="flat" aria-pressed="false">Тёмный</button>
+        </div>
+        <div id="icPhoto" class="controls">
+          <label>Фон<div class="thumbs" id="icBgs"></div></label>
+          <label>Своя картинка<input type="file" id="icUpload" accept="image/*" style="font:500 13px var(--bw-font);color:var(--bw-muted)"></label>
+          <label>Приближение<input type="range" id="icZoom" min="100" max="300" value="100"></label>
+          <label>Яркость<input type="range" id="icBr" min="60" max="200" value="130"></label>
+          <label>Затемнение<input type="range" id="icDim" min="0" max="80" value="8"></label>
+          <label>Размытие<input type="range" id="icBlur" min="0" max="16" value="0"></label>
+        </div>
+        <label>Размер знака<input type="range" id="icSize" min="40" max="80" value="68"></label>
+        <label>Цвет знака (цветной — только на тёмном фоне)
+          <div class="seg" id="icColor"><button type="button" data-v="white" aria-pressed="true">Белый</button><button type="button" data-v="orange">Оранж.</button><button type="button" data-v="green">Зелён.</button><button type="button" data-v="purple">Пурпур.</button></div></label>
+        <div class="seg" id="icShape" role="group" aria-label="Форма">
+          <button data-v="circle" aria-pressed="true">Круг</button>
+          <button data-v="round" aria-pressed="false">Скруглённый</button>
+          <button data-v="square" aria-pressed="false">Квадрат</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px"><input type="checkbox" class="bw-check" id="icCut">Вырезать форму в PNG (прозрачные углы)</label>
+        <label>Размер PNG
+          <span class="bw-field" style="height:42px"><select id="icPx"><option>256</option><option selected>512</option><option>1024</option></select><svg class="i"><use href="#i-down"/></svg></span></label>
+        <button class="bw-btn bw-btn--primary" id="icDl"><svg class="i"><use href="#i-download"/></svg>Скачать иконку</button>
+        <p class="bw-muted" id="icNote" style="font-size:12px;margin:0"></p>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="icMain" class="ic-main" width="1024" height="1024"></canvas>
+        <div class="ic-sizes" id="icSizes"></div>
+        <h3 class="sub" style="margin-top:28px">Набор каналов <small>формат один, меняется только картинка</small></h3>
+        <div class="icons-row" id="icons"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Фоны-заглушки <small>backgrounds/ · виньетка убрана · собирает tools/backgrounds.py</small></h3>
+    <p class="bw-muted">Когда своего скриншота ещё нет, берём отсюда. Что куда подходит — <a class="doc-link" href="docs/backgrounds.md">docs/backgrounds.md ›</a></p>
+    <div class="grid g3" id="bgList"></div>
+
+    <h3 class="sub">open.mp <small>как файлы выглядят в списке серверов · имена logo_320.jpg и banner_160.jpg не менять</small></h3>
+    <p class="bw-muted">От баннера видна только средняя полоса 4:1, слева её перекрывает круглый логотип, справа сверху — кнопка. Поэтому баннер — чистый кадр без текста и знака, главное — в середине по высоте.</p>
+    <div class="row" style="gap:20px;align-items:flex-start">
+      <div class="omp"><div class="ban" style="background-image:url('samples/openmp-banner_160.jpg')"></div><img class="ava" src="samples/openmp-logo_320.jpg" alt=""><span class="x"><svg class="i"><use href="#i-close"/></svg></span><span class="go"></span><div class="t"><b>Server:</b> Brentwood Project | CrossPlatform<br><span style="color:#A3A3A3">Оранжевая — основная</span></div></div>
+      <div class="omp"><div class="ban" style="background-image:url('samples/openmp-banner_160-green.jpg')"></div><img class="ava" src="samples/openmp-logo_320-green.jpg" alt=""><span class="x"><svg class="i"><use href="#i-close"/></svg></span><span class="go"></span><div class="t"><b>Server:</b> Brentwood Project | CrossPlatform<br><span style="color:#A3A3A3">Зелёная</span></div></div>
+      <div class="omp"><div class="ban" style="background-image:url('samples/openmp-banner_160-purple.jpg')"></div><img class="ava" src="samples/openmp-logo_320-purple.jpg" alt=""><span class="x"><svg class="i"><use href="#i-close"/></svg></span><span class="go"></span><div class="t"><b>Server:</b> Brentwood Project | CrossPlatform<br><span style="color:#A3A3A3">Пурпурная</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПЕРЕХОД ============ -->
+<section class="sec" id="migration">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="bw-overline">09 · Переход</span>
+      <h2 class="bw-h2">Что меняем после SFRP</h2>
+      <p class="bw-muted">Всё, чего нет в таблице, остаётся как в San Fierro RP. <a class="doc-link" href="docs/migration.md">docs/migration.md ›</a></p>
+    </div>
+    <div class="table-wrap">
+      <table class="mig">
+        <thead><tr><th>Что</th><th>Было</th><th>Стало</th><th>Где</th></tr></thead>
+        <tbody>
+          <tr><td>Акцент-заливка</td><td><i class="sw-i" style="background:#4B6B82"></i>#4B6B82</td><td><i class="sw-i" style="background:#F8A42A"></i>#F8A42A, текст #161616</td><td>ui.rs ACCENT</td></tr>
+          <tr><td>Акцент-текст</td><td><i class="sw-i" style="background:#96BDD5"></i>#96BDD5</td><td><i class="sw-i" style="background:#F8A42A"></i>#F8A42A</td><td>ui.rs TINT</td></tr>
+          <tr><td>Бренд в игре</td><td><i class="sw-i" style="background:#68A8BA"></i>{68A8BA}</td><td><i class="sw-i" style="background:#F8A42A"></i>{F8A42A}</td><td>colors.pwn O / OD</td></tr>
+          <tr><td>Полоса лого</td><td><i class="sw-i" style="background:#67ACC1"></i>0x67ACC1FF</td><td><i class="sw-i" style="background:#F8A42A"></i>0xF8A42AFF</td><td>logo.pwn</td></tr>
+          <tr><td>Сайт primary</td><td><i class="sw-i" style="background:#AD4925"></i>#AD4925</td><td><i class="sw-i" style="background:#F8A42A"></i>#F8A42A, текст #161616</td><td>site.php</td></tr>
+          <tr><td>Сайт тёмная база</td><td><i class="sw-i" style="background:#141210"></i>#141210 / #211E1A</td><td><i class="sw-i" style="background:#161616"></i>#161616 / #1E1E1E</td><td>site.php</td></tr>
+          <tr><td>Шрифт лаунчера</td><td>Instrument Sans</td><td>Manrope</td><td>pc-launcher/assets</td></tr>
+          <tr><td>Знак</td><td>монограмма SF</td><td>высотки BW-P</td><td>везде</td></tr>
+          <tr><td>Домен в футере</td><td>sf-rp.com ↗</td><td>bw-p.net ↗</td><td>лаунчер, сайт</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="logo/bw-lockup-dark-bg.png" alt="Brentwood Project" style="height:34px" id="footLockup">
+    <nav>
+      <a href="AGENTS.md">AGENTS.md</a><a href="tokens/tokens.json">tokens.json</a><a href="tokens/tokens.css">tokens.css</a><a href="css/bw.css">bw.css</a><a href="docs/principles.md">docs/</a>
+    </nav>
+    <span>© Brentwood Project</span>
+  </div>
+</footer>
+
+<div class="bw-toast" id="toast" role="status"></div>
+<div class="bw-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalT">
+  <div class="bw-modal__box">
+    <h3 class="bw-h3" id="modalT">Удалить персонажа?</h3>
+    <p class="bw-muted" style="margin:10px 0 0">Персонаж Timmy_Lich и всё его имущество будут удалены без возможности восстановления.</p>
+    <div class="bw-modal__actions"><button class="bw-btn bw-btn--secondary" data-close>Отмена</button><button class="bw-btn bw-btn--danger" data-close>Удалить</button></div>
+  </div>
+</div>
+
+<script src="js/brandbook.js" defer></script>
+</body>
+</html>

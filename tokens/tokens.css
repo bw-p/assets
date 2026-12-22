@@ -1,0 +1,89 @@
+/* Brentwood Project — дизайн-токены (CSS). Зеркало tokens/tokens.json, правила — docs/.
+   Подключение: <link rel="stylesheet" href="tokens/tokens.css">, тёмная тема по умолчанию,
+   светлая — <html data-theme="light">. */
+:root {
+  /* Нейтрали: те же, что в лаунчере SFRP (ui.rs) — база не меняется */
+  --bw-bg: #161616;
+  --bw-panel: #1E1E1E;
+  --bw-field: #212121;
+  --bw-raised: #262626;
+  --bw-line: #2C2C2C;
+  --bw-line-strong: #3A3A3A;
+  --bw-text: #FFFFFF;
+  --bw-text-2: #E8E8E8;
+  --bw-muted: #A3A3A3;
+  --bw-faint: #737373;
+  --bw-glass: rgba(21, 21, 21, .70);
+  --bw-scrim: rgba(22, 22, 22, .92);
+
+  /* Акценты трёх гамм (docs/color.md). В компонентах — только --bw-accent*, не цвет напрямую. */
+  --bw-orange: #F8A42A;
+  --bw-green: #7CCB4E;
+  --bw-purple: #B388F5;
+  --bw-on-accent: #161616;            /* текст на яркой заливке — всегда тёмный */
+
+  /* Статусы */
+  --bw-live: #5FD08A;
+  --bw-success: #96C23A;
+  --bw-danger: #D32F36;
+  --bw-danger-hover: #B91C1C;
+  --bw-warning: #E5B93A;
+  --bw-info: #52B0F7;
+
+  /* Шрифты */
+  --bw-font: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --bw-font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --bw-track-display: -0.035em;
+  --bw-track-overline: .12em;
+
+  /* Форма */
+  --bw-r-xs: 4px; --bw-r-sm: 6px; --bw-r-md: 9px; --bw-r-lg: 12px; --bw-r-xl: 16px; --bw-r-2xl: 22px;
+  --bw-shadow-pop: 0 4px 14px rgba(0, 0, 0, .25);
+  --bw-shadow-overlay: 0 16px 40px rgba(0, 0, 0, .45);
+  --bw-blur-glass: 16px;
+
+  /* Движение */
+  --bw-fast: 150ms; --bw-base: 200ms; --bw-slow: 300ms;
+  --bw-ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Обработка скриншотов */
+  --bw-img-overlay: linear-gradient(180deg, rgba(22,22,22,.30) 0%, rgba(22,22,22,.55) 45%, rgba(22,22,22,.92) 100%);
+
+  color-scheme: dark;
+}
+
+/* Гаммы: <html data-accent="green"> или на любом блоке. По умолчанию — оранжевая. */
+:root, [data-accent="orange"] {
+  --bw-accent: #F8A42A; --bw-accent-hover: #FFB94F; --bw-accent-press: #E08F17; --bw-accent-soft: #FFC873; --bw-accent-ink: #8A5214;
+  --bw-img-filter: sepia(.22) saturate(1.08);
+}
+[data-accent="green"] {
+  --bw-accent: #7CCB4E; --bw-accent-hover: #95DD68; --bw-accent-press: #66B339; --bw-accent-soft: #A9E384; --bw-accent-ink: #3A6B1E;
+  --bw-img-filter: saturate(1.08);    /* без сепии: она гасит зелень и ночь */
+}
+[data-accent="purple"] {
+  --bw-accent: #B388F5; --bw-accent-hover: #C6A3FF; --bw-accent-press: #9C6DE6; --bw-accent-soft: #D0B5FF; --bw-accent-ink: #6B3FB8;
+  --bw-img-filter: saturate(1.08);
+}
+:root, [data-accent] {
+  --bw-tint-08: color-mix(in srgb, var(--bw-accent) 8%, transparent);
+  --bw-tint-14: color-mix(in srgb, var(--bw-accent) 14%, transparent);
+  --bw-tint-24: color-mix(in srgb, var(--bw-accent) 24%, transparent);
+  --bw-brand-ink: var(--bw-accent);   /* акцентный текст в текущей теме */
+}
+:root[data-theme="light"], :root[data-theme="light"] [data-accent] { --bw-brand-ink: var(--bw-accent-ink); }
+
+:root[data-theme="light"] {
+  --bw-bg: #F7F5F2;
+  --bw-panel: #FFFFFF;
+  --bw-field: #EFECE8;
+  --bw-raised: #FFFFFF;
+  --bw-line: #E2DED8;
+  --bw-line-strong: #CFC9C1;
+  --bw-text: #161616;
+  --bw-text-2: #2A2A2A;
+  --bw-muted: #5E5A55;
+  --bw-faint: #8A857F;
+  --bw-glass: rgba(255, 255, 255, .72);
+  color-scheme: light;
+}

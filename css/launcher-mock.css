@@ -1,0 +1,52 @@
+/* Модель окна pc-launcher 1300×850 (index.html, posters/). Требует tokens.css и bw.css.
+   Масштабировать через transform: scale() на .launcher. */
+.launcher { position: absolute; top: 0; left: 0; width: 1300px; height: 850px; transform-origin: 0 0; color: #FFFFFF; font-family: var(--bw-font); isolation: isolate; display: grid; grid-template-rows: 64px 1fr 56px; }
+.launcher .bd { position: absolute; inset: 0; z-index: -1; background: center / cover; filter: blur(48px) saturate(1.05); transform: scale(1.2); opacity: .55; transition: opacity 1s; }
+.launcher .bd-dim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(22,22,22,.72), rgba(22,22,22,.9)); }
+.l-top { display: flex; align-items: center; gap: 8px; padding: 0 20px 0 152px; }
+.l-top .logo-link { font-size: 15px; margin-right: auto; }
+.l-top .logo-link img { height: 30px; }
+.l-top .bw-tab { font-size: 14px; padding: 8px 20px; }
+.l-top .bw-btn--accent { margin-left: 18px; }
+.l-win { display: flex; gap: 22px; margin-left: 16px; color: #E8E8E8; }
+.l-win svg { width: 16px; height: 16px; }
+.l-main { display: grid; grid-template-columns: 448px minmax(0, 1fr); gap: 32px; padding: 150px 0 0 152px; overflow: hidden; }
+.l-title { font: 800 48px/1.15 var(--bw-font); letter-spacing: -.035em; margin: 0 0 8px; }
+.l-title span { display: block; color: var(--bw-accent); }
+.l-desc { padding: 12px 16px; font: 500 17px/1.55 var(--bw-font); color: #E8E8E8; margin-bottom: 16px; }
+.l-grid { display: grid; grid-template-columns: 1fr 168px; gap: 12px 12px; align-items: center; }
+.l-grid .bw-field { height: 48px; border-radius: 10px; }
+.l-grid .bw-btn { height: 48px; border-radius: 10px; font-size: 15px; }
+.l-grid .bw-btn--ghost { font-size: 14px; padding: 0; min-width: 0; }
+.l-events { margin-top: 20px; padding: 16px; border-radius: 12px; }
+.l-events small { display: block; font: 600 14px var(--bw-font); color: var(--bw-accent); }
+.l-events b { font: 700 16px var(--bw-font); }
+.l-news-head { display: flex; justify-content: space-between; align-items: center; padding-right: 24px; margin-bottom: 18px; }
+.l-news-head h2 { font: 800 30px var(--bw-font); letter-spacing: -.03em; margin: 0; }
+.l-news-head a { font: 600 14px var(--bw-font); color: var(--bw-accent); text-decoration: none; }
+.l-cards { position: relative; display: flex; gap: 16px; height: 380px; overflow: hidden; }
+.l-arrow + .bw-news { margin-left: -232px; }  /* от первой карточки виден только правый край, как в pc-launcher */
+.l-cards > * { flex: 0 0 360px; height: 100%; }
+.l-cards .bw-news__img { aspect-ratio: auto; height: 190px; }
+.l-cards .bw-news__title { font-size: 15px; text-transform: none; }
+.l-arrow { position: absolute; top: 172px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(22, 22, 22, .8); border: 1px solid #2C2C2C; color: #FFF; z-index: 2; }
+.l-arrow svg { width: 18px; height: 18px; }
+.l-bottom { display: flex; align-items: center; gap: 36px; padding: 0 64px 0 152px; border-top: 1px solid #2C2C2C; font: 600 13px var(--bw-font); color: #A3A3A3; background: rgba(22, 22, 22, .6); }
+.l-bottom .sp { margin-right: auto; }
+.l-bottom a { color: #E8E8E8; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.l-bottom a.hl { color: var(--bw-accent); }
+.l-bottom svg { width: 16px; height: 16px; }
+.launcher .logo-link { display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; font: 700 15px var(--bw-font); letter-spacing: -.02em; }
+.launcher svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Экран «Настройки» (для постеров) */
+.l-settings { display: grid; grid-template-columns: 260px 1fr; gap: 28px; padding: 40px 48px 0 64px; overflow: hidden; }
+.l-settings h2 { font: 800 30px var(--bw-font); letter-spacing: -.03em; margin: 0 0 18px; }
+.l-side { display: grid; gap: 2px; align-content: start; }
+.l-side span { padding: 10px 14px; border-radius: 9px; font: 600 14px var(--bw-font); color: #A3A3A3; }
+.l-side span.on { background: var(--bw-accent); color: var(--bw-on-accent); }
+.l-note { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px; background: #1E1E1E; border: 1px solid #2C2C2C; border-top: 2px solid var(--bw-accent); font: 500 14px/1.45 var(--bw-font); color: #E8E8E8; margin-bottom: 14px; }
+.l-note svg { color: var(--bw-accent); flex: none; }
+.l-rows { display: grid; gap: 6px; }
+.l-row { display: grid; grid-template-columns: 1fr auto 56px; gap: 16px; align-items: center; padding: 10px 16px; border-radius: 10px; background: #1E1E1E; border: 1px solid #2C2C2C; font: 600 14px var(--bw-font); }
+.l-row .n { height: 30px; border-radius: 7px; background: #212121; border: 1px solid #2C2C2C; display: grid; place-items: center; font: 600 13px var(--bw-font-mono); color: #A3A3A3; }

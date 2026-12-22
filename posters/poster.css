@@ -1,0 +1,52 @@
+/* Промо-постеры Brentwood Project — docs/posters.md.
+   Холст фиксированный 1280×720 (.poster), страница масштабирует его под окно. */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #0E0E0E; overflow: hidden; scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.poster {
+  position: relative; width: 1280px; height: 720px; flex: none; overflow: hidden; isolation: isolate;
+  background: #161616; color: #FFFFFF; font-family: var(--bw-font); transform-origin: 0 0;
+}
+/* Фон: скриншот справа, растворяется в #161616 к левой колонке */
+.p-bg { position: absolute; inset: 0; z-index: -2; background: center / cover; filter: var(--bw-img-filter) blur(2px); opacity: .4; }
+.poster::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, #161616 0%, #161616 38%, rgba(22,22,22,.80) 58%, rgba(22,22,22,.55) 100%),
+    linear-gradient(180deg, rgba(22,22,22,.35) 0%, rgba(22,22,22,0) 40%, rgba(22,22,22,.85) 100%); }
+
+/* Левая колонка — текст: x 64…616 */
+.p-left { position: absolute; left: 64px; top: 48px; bottom: 76px; width: 552px; display: flex; flex-direction: column; }
+.p-lockup { height: 40px; align-self: flex-start; }
+.p-over { margin-top: 40px; font: 700 13px/1 var(--bw-font); letter-spacing: .16em; text-transform: uppercase; color: var(--bw-accent); }
+.p-title { margin: 12px 0 0; font: 800 58px/1.02 var(--bw-font); letter-spacing: -.04em; text-wrap: balance; }
+.p-title em { font-style: normal; color: var(--bw-accent); }
+.p-lead { margin: 16px 0 0; font: 500 16px/1.55 var(--bw-font); color: rgba(255,255,255,.78); max-width: 540px; }
+
+.p-cards { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.p-card { background: rgba(30,30,30,.82); border: 1px solid #2C2C2C; border-radius: 14px; padding: 14px 16px; backdrop-filter: blur(8px); }
+.p-card--wide { grid-column: 1 / -1; padding: 16px 20px; }
+.p-card h3 { margin: 0; font: 800 15px/1.25 var(--bw-font); letter-spacing: -.02em; }
+.p-card--wide h3 { font-size: 18px; }
+.p-card p { margin: 6px 0 0; font: 500 13px/1.45 var(--bw-font); color: #A3A3A3; }
+.p-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.p-chips span { height: 26px; padding: 0 9px; border-radius: 6px; display: inline-grid; place-items: center; background: #212121; border: 1px solid #3A3A3A; font: 700 12px var(--bw-font); color: #E8E8E8; }
+.p-cta { margin-top: auto; align-self: flex-start; }
+.p-cta .bw-btn { height: 48px; padding: 0 24px; font-size: 15px; border-radius: 12px; }
+
+/* Правая колонка — продукт: x 640…1216 */
+.p-right { position: absolute; left: 648px; top: 120px; width: 600px; height: 480px; perspective: 1800px; }
+.p-label { position: absolute; right: 52px; top: 0; z-index: 3; height: 28px; padding: 0 12px; border-radius: 7px; display: grid; place-items: center;
+  border: 1px solid color-mix(in srgb, var(--bw-accent) 55%, transparent); background: rgba(22,22,22,.85); color: var(--bw-accent); font: 700 11px var(--bw-font); letter-spacing: .14em; text-transform: uppercase; }
+.p-win { position: absolute; border-radius: 12px; overflow: hidden; background: #161616;
+  border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.6);
+  transform-style: preserve-3d; }
+.p-win .launcher { transform: scale(var(--s)); }
+.p-win--back { left: 0; top: 34px; width: 572px; height: 374px; --s: .44; transform: rotateY(-14deg) rotateX(3deg); transform-origin: right center; }
+.p-win--front { left: 172px; top: 214px; width: 400px; height: 262px; --s: .3077; transform: rotateY(-14deg) rotateX(3deg); transform-origin: right center; z-index: 2; }
+
+/* Нижняя строка */
+.p-foot { position: absolute; left: 64px; right: 64px; bottom: 32px; display: flex; justify-content: space-between; align-items: center; }
+.p-sign { font: 700 11px var(--bw-font); letter-spacing: .16em; text-transform: uppercase; color: #737373; }
+.p-links { display: flex; gap: 28px; font: 600 13px var(--bw-font); color: #A3A3A3; }
