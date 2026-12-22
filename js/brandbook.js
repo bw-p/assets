@@ -338,7 +338,7 @@
     if (tpl !== 'art') {
       const items = tpl === 'update' ? $('#itemsIn').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4) : [];
       const meta = $('#metaIn').value.split(';').map(s => s.trim()).filter(Boolean);
-      const sub = $('#subIn').value.trim(), acc = $('#accentIn').value.trim().toLowerCase();
+      const sub = $('#subIn').value.trim(), acc = $('#accentIn').value.toLowerCase().split(/[\s.,;:!?«»]+/).filter(Boolean);
       const lines = $('#titleIn').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 2);
       const listW = wide ? 400 * u : W - 2 * m;
       const listH = items.length ? 48 * u + 31 * u + items.length * 18 * u * 1.35 + (items.length - 1) * 12 * u : 0;
@@ -375,13 +375,13 @@
       setFont(ctx, 800, ts, -ts * .035); ctx.textBaseline = 'middle';
       if (lines.length) {
         const w = Math.min(W - m, Math.max(...lines.map(l => ctx.measureText(l).width)));
-        read = { title: readability(ctx, m, y, w, lh * lines.length, '#FFFFFF'), accent: acc ? readability(ctx, m, y, w, lh * lines.length, col) : null, fits: Math.max(...lines.map(l => ctx.measureText(l).width)) <= W - 2 * m };
+        read = { title: readability(ctx, m, y, w, lh * lines.length, '#FFFFFF'), accent: acc.length ? readability(ctx, m, y, w, lh * lines.length, col) : null, fits: Math.max(...lines.map(l => ctx.measureText(l).width)) <= W - 2 * m };
       }
       textShadow(true);
       lines.forEach((ln, i) => {
         let x = m;
         ln.split(' ').forEach((word, wi, arr) => {
-          ctx.fillStyle = acc && word.replace(/[.,:!?«»]/g, '').toLowerCase() === acc ? col : '#FFF';
+          ctx.fillStyle = acc.includes(word.replace(/[.,;:!?«»]/g, '').toLowerCase()) ? col : '#FFF';
           const piece = word + (wi < arr.length - 1 ? ' ' : '');
           ctx.fillText(piece, x, y + i * lh + lh / 2); x += ctx.measureText(piece).width;
         });

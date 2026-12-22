@@ -9,6 +9,7 @@
 (Segoe UI) с предупреждением: такие PNG годятся как черновик.
 """
 import json
+import re
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
@@ -248,11 +249,11 @@ def post(p, size, name):
         y -= 22 * u * 1.5 + 12 * u
     y -= lh * len(lines)
     tr = -0.035 * title_size
-    acc = (p.get("accent") or "").lower()
+    acc = [w for w in re.split(r"[\s.,;:!?«»]+", (p.get("accent") or "").lower().strip()) if w]
     for i, ln in enumerate(lines):
         x = m
         for wi, word in enumerate(ln.split(" ")):
-            col = acc_col if acc and word.strip(".,:!?«»").lower() == acc else WHITE
+            col = acc_col if word.strip(".,;:!?«»").lower() in acc else WHITE
             x = draw_text(d, x, y + i * lh + lh / 2, word + (" " if wi < len(ln.split(" ")) - 1 else ""), tf, col, tr)
     place(c, text, (0, 0), 7 * u, 140, 2 * u)
     draw_badge(c, badge, p, m, y - 16 * u, u, tpl == "tech")
