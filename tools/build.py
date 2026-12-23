@@ -164,6 +164,11 @@ BADGES = ("glass", "orange", "stripe", "mark", "block", "overline", "tile")
 BADGE = "mark"
 
 
+def bare(w):
+    """Слово без знаков по краям: внутри они важны (19:00, 2.4)."""
+    return w.strip(".,;:!?«»\"()").lower()
+
+
 def post(p, size, name):
     """p: dict(template, shot, tag, title, accent, sub, meta[list], items[list])."""
     W, H = size
@@ -249,11 +254,11 @@ def post(p, size, name):
         y -= 22 * u * 1.5 + 12 * u
     y -= lh * len(lines)
     tr = -0.035 * title_size
-    acc = [w for w in re.split(r"[\s.,;:!?«»]+", (p.get("accent") or "").lower().strip()) if w]
+    acc = [bare(w) for w in re.split(r"[\s;]+|,(?!\d)", p.get("accent") or "") if bare(w)]
     for i, ln in enumerate(lines):
         x = m
         for wi, word in enumerate(ln.split(" ")):
-            col = acc_col if word.strip(".,;:!?«»").lower() in acc else WHITE
+            col = acc_col if bare(word) in acc else WHITE
             x = draw_text(d, x, y + i * lh + lh / 2, word + (" " if wi < len(ln.split(" ")) - 1 else ""), tf, col, tr)
     place(c, text, (0, 0), 7 * u, 140, 2 * u)
     draw_badge(c, badge, p, m, y - 16 * u, u, tpl == "tech")

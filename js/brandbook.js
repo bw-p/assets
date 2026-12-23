@@ -303,6 +303,8 @@
   const glass = (ctx, x, y, w, h, r, fill = 'rgba(0,0,0,.55)') => { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); };
   const setFont = (ctx, w, px, track = 0) => { ctx.font = `${w} ${px}px Manrope`; ctx.letterSpacing = `${track}px`; };
 
+  // слово без знаков по краям: внутри они важны (19:00, 2.4)
+  const bare = w => w.replace(/^[.,;:!?«»"()]+|[.,;:!?«»"()]+$/g, '').toLowerCase();
   function drawPost() {
     if (!st.img || !mark) return;
     const cv = $('#post'), { w: W, h: H } = st; cv.width = W; cv.height = H;
@@ -338,7 +340,7 @@
     if (tpl !== 'art') {
       const items = tpl === 'update' ? $('#itemsIn').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4) : [];
       const meta = $('#metaIn').value.split(';').map(s => s.trim()).filter(Boolean);
-      const sub = $('#subIn').value.trim(), acc = $('#accentIn').value.toLowerCase().split(/[\s.,;:!?«»]+/).filter(Boolean);
+      const sub = $('#subIn').value.trim(), acc = $('#accentIn').value.split(/[\s;]+|,(?!\d)/).map(bare).filter(Boolean);
       const lines = $('#titleIn').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 2);
       const listW = wide ? 400 * u : W - 2 * m;
       const listH = items.length ? 48 * u + 31 * u + items.length * 18 * u * 1.35 + (items.length - 1) * 12 * u : 0;
@@ -381,7 +383,7 @@
       lines.forEach((ln, i) => {
         let x = m;
         ln.split(' ').forEach((word, wi, arr) => {
-          ctx.fillStyle = acc.includes(word.replace(/[.,;:!?«»]/g, '').toLowerCase()) ? col : '#FFF';
+          ctx.fillStyle = acc.includes(bare(word)) ? col : '#FFF';
           const piece = word + (wi < arr.length - 1 ? ' ' : '');
           ctx.fillText(piece, x, y + i * lh + lh / 2); x += ctx.measureText(piece).width;
         });
